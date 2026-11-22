@@ -95,7 +95,7 @@ h1 {
 }
 
 h2 {
-  color: #F7614A;
+  color: #f7614a;
   font-size: 1.25rem;
   margin: 0;
   text-align: left;
@@ -194,7 +194,7 @@ ul {
 .fa-search {
   font-size: 1.5rem;
   color: #483978;
-  margin-right: .5em;
+  margin-right: 0.5em;
 }
 
 .filter-repos {
@@ -236,13 +236,13 @@ section.repo-data {
 .repo-list li {
   width: 90%;
   margin: 1em 0;
-  border: 1px solid #F7614A;
+  border: 1px solid #f7614a;
 }
 
 .repo-list .repo-name {
   background: none;
   border: none;
-  color: #F7614A;
+  color: #f7614a;
   cursor: pointer;
   font-family: inherit;
   font-size: 1.25rem;
@@ -254,7 +254,7 @@ section.repo-data {
 }
 
 .repo-list .repo-name:hover {
-  background-color: #F7614A;
+  background-color: #f7614a;
   color: #fff;
 }
 

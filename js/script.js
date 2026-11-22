@@ -15,7 +15,7 @@ const username = "Cesar-V-77";
 const fetchUserData = async function () {
   const response = await fetch(`https://api.github.com/users/${username}`);
   const userData = await response.json();
-  console.log(userData);
+  // console.log(userData);
   displayUserData(userData);
 };
 
@@ -23,10 +23,8 @@ fetchUserData();
 
 //Function to display user data in the profileData div
 const displayUserData = function (userData) {
-  profileData.innerHTML = ""; // Clear previous user data
-  profileData.classList.add("user-info"); // Add a class for styling
-
   const userDataDiv = document.createElement("div");
+  userDataDiv.classList.add("user-info"); // Add a class for styling
   userDataDiv.innerHTML = `<figure>
     <img src="${userData.avatar_url}" alt="user avatar" />
     </figure> 
@@ -47,14 +45,12 @@ const fetchUserRepos = async function () {
     `https://api.github.com/users/${username}/repos?per_page=100&sort=updated`,
   );
   const reposData = await response.json();
-  console.log(reposData);
+  // console.log(reposData);
   displayUserRepos(reposData);
 };
 
 //Function to display user repositories in the repoList div
 const displayUserRepos = function (reposData) {
-  repoList.innerHTML = ""; // Clear previous repo data
-
   for (const repo of reposData) {
     const repoItem = document.createElement("li");
     repoItem.classList.add("repo"); // Add a class for styling
@@ -88,10 +84,11 @@ const fetchTargetRepo = async function (repoName) {
   for (const language in languageData) {
     languages.push(language);
   }
-  console.log(languages);
+  // console.log(languages);
   displayTargetRepo(repoInfo, languages);
 };
 
+//Function to display target repository data in the repoData div
 const displayTargetRepo = function (repoInfo, languages) {
   repoData.innerHTML = ""; // Clear previous repo data
   const targetRepoDiv = document.createElement("div");
@@ -100,7 +97,7 @@ const displayTargetRepo = function (repoInfo, languages) {
     <p><strong>Description:</strong> ${repoInfo.description}</p>
     <p><strong>Default Branch:</strong> ${repoInfo.default_branch}</p>
     <p><strong>Languages:</strong> ${languages.join(", ")}</p>
-    <button><a href="${repoInfo.html_url}" target="_blank">View on GitHub</a></button>`;
+    <button><a href="${repoInfo.html_url}" target="_blank" rel="noopener noreferrer">View on GitHub</a></button>`;
 
   repoData.append(targetRepoDiv);
 
