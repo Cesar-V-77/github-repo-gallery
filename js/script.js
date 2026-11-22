@@ -1,13 +1,15 @@
 //Div where the user data will be displayed with profile information
 const profileData = document.querySelector(".user-data");
-
 //Div where the user repositories will be displayed
 const repoList = document.querySelector(".repo-list");
-
+//Button to view all repositories
 const allReposButton = document.querySelector(".repos");
-
+//Div where the target repository data will be displayed
 const repoData = document.querySelector(".repo-data");
-
+//Button to go back to the list of repositories
+const repoBackButton = document.querySelector(".view-repos");
+//Input field for filtering repositories
+const filterInput = document.querySelector(".filter-repos");
 //Username of the user to fetch data from GitHub API
 const username = "Cesar-V-77";
 
@@ -103,4 +105,12 @@ const displayTargetRepo = function (repoInfo, languages) {
 
   repoData.classList.remove("hide"); // Show the repoData div
   allReposButton.classList.add("hide"); // Hide the allReposButton
+  repoBackButton.classList.remove("hide"); // Show the repoBackButton
 };
+
+repoBackButton.addEventListener("click", function () {
+  allReposButton.classList.remove("hide"); // Show the allReposButton
+  repoList.classList.remove("hide"); // Show the repoList
+  repoData.classList.add("hide"); // Hide the repoData div
+  repoBackButton.classList.add("hide"); // Hide the repoBackButton
+});
