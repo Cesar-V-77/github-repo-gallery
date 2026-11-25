@@ -10,6 +10,8 @@ const repoData = document.querySelector(".repo-data");
 const repoBackButton = document.querySelector(".view-repos");
 //Input field for filtering repositories
 const filterInput = document.querySelector(".filter-repos");
+//Div that contains the search input and filter input
+const searchContainer = document.querySelector(".search-container");
 //Username of the user to fetch data from GitHub API
 const username = "Cesar-V-77";
 
@@ -50,6 +52,8 @@ const fetchUserRepos = async function () {
   // console.log(reposData);
   displayUserRepos(reposData);
 };
+
+searchContainer.classList.remove("hide"); // Show the search container after fetching user data
 
 //Function to display user repositories in the repoList div
 const displayUserRepos = function (reposData) {
@@ -108,9 +112,25 @@ const displayTargetRepo = function (repoInfo, languages) {
   repoBackButton.classList.remove("hide"); // Show the repoBackButton
 };
 
+//Event listener for the back button to return to the list of repositories
 repoBackButton.addEventListener("click", function () {
   allReposButton.classList.remove("hide"); // Show the allReposButton
   repoList.classList.remove("hide"); // Show the repoList
   repoData.classList.add("hide"); // Hide the repoData div
   repoBackButton.classList.add("hide"); // Hide the repoBackButton
+});
+
+//Event listener for filtering repositories based on user input
+filterInput.addEventListener("input", function (e) {
+  const searchText = e.target.value.toLowerCase();
+  // console.log(searchText);
+  const repos = document.querySelectorAll(".repo");
+  for (const repo of repos) {
+    const repoName = repo.innerHTML.toLowerCase();
+    if (repoName.includes(searchText)) {
+      repo.classList.remove("hide");
+    } else {
+      repo.classList.add("hide");
+    }
+  }
 });
