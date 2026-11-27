@@ -71,7 +71,7 @@ body {
   border-radius: 20px;
 }
 
-.fa-github-alt {
+.fa-square-github {
   color: #f86d58;
 }
 
@@ -151,6 +151,8 @@ ul {
 }
 
 .user-info {
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -166,7 +168,7 @@ ul {
 }
 
 .user-info img {
-  border-radius: 100%;
+  border-radius: 20%;
 }
 
 .user-info div {
@@ -236,12 +238,14 @@ section.repo-data {
 .repo-list li {
   width: 90%;
   margin: 1em 0;
-  border: 1px solid #f7614a;
+  border: 1px solid #9999ff;
+  border-radius: 10px;
 }
 
 .repo-list .repo-name {
-  background: none;
+  background: #ccccff;
   border: none;
+  border-radius: 10px;
   color: #f7614a;
   cursor: pointer;
   font-family: inherit;
@@ -280,11 +284,31 @@ section.repo-data {
   border: 1px solid #ccc;
 }
 
+button {
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin: 0;
+  padding: 16px;
+  text-align: left;
+  width: 100%;
+}
+
 .button-container {
   width: 100%;
   background-color: #fff;
   padding-left: 2em;
   padding-bottom: 2em;
+}
+
+div .button-container {
+  padding-left: 0;
+}
+
+div .button-container a {
+  text-decoration: none;
+  color: #000000;
 }
 
 .view-repos {

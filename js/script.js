@@ -87,7 +87,9 @@ const displayTargetRepo = function (repoInfo, languages) {
     <p><strong>Description:</strong> ${repoInfo.description}</p>
     <p><strong>Default Branch:</strong> ${repoInfo.default_branch}</p>
     <p><strong>Languages:</strong> ${languages.join(", ")}</p>
-    <button><a href="${repoInfo.html_url}" target="_blank" rel="noopener noreferrer">View on GitHub</a></button>`;
+    <div class="button-container">
+      <button class="view-repos"><a href="${repoInfo.html_url}" target="_blank" rel="noopener noreferrer">View on GitHub</a></button>
+    </div>`;
 
   repoData.append(targetRepoDiv);
 
